@@ -1,0 +1,102 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  :root {
+    --sat: env(safe-area-inset-top);
+    --sar: env(safe-area-inset-right);
+    --sab: env(safe-area-inset-bottom);
+    --sal: env(safe-area-inset-left);
+    --primary-accent: #10b981;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased selection:bg-emerald-500/30;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    overscroll-behavior-y: none;
+    height: 100dvh;
+    width: 100vw;
+    overflow: hidden;
+  }
+
+  #root {
+    height: 100%;
+    width: 100%;
+  }
+}
+
+@layer utilities {
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  
+  .pt-safe {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .bg-primary { background-color: var(--primary-accent) !important; }
+  .text-primary { color: var(--primary-accent) !important; }
+  .border-primary { border-color: var(--primary-accent) !important; }
+  .ring-primary { --tw-ring-color: var(--primary-accent) !important; }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-slate-300 rounded-full hover:bg-slate-400 transition-colors;
+  }
+
+  .no-print {
+    @media print {
+      display: none !important;
+    }
+  }
+
+  @media print {
+    body {
+      background: white !important;
+      overflow: visible !important;
+      height: auto !important;
+    }
+    
+    #root {
+      height: auto !important;
+    }
+
+    .custom-scrollbar {
+      overflow: visible !important;
+    }
+
+    @page {
+      margin: 0;
+      size: auto;
+    }
+
+    /* Target specific main content container in App.tsx if needed */
+    main {
+       padding: 0 !important;
+       margin: 0 !important;
+    }
+
+    .print-only {
+      display: block !important;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 9999;
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Remix: Sabir Stationary Manager",
+  "description": "A seamless, fast, and keyboard-friendly Point of Sale and management system for bookshops and stationery retailers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
